@@ -37,8 +37,7 @@ def show_halls(halls):
     for hall in halls:
         capacity = hall["rows"] * hall["seats_per_row"]
         print(f"{hall['id']}. {hall['name']} - рядов: {hall['rows']}, мест в ряду: {hall['seats_per_row']}, вместимость: {capacity}")
-
-# Проверка
+        
 halls = []
 add_hall(halls)
 show_halls(halls)
