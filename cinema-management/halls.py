@@ -1,26 +1,28 @@
-def add_hall(halls):
-    name = input("Введите название зала: ")
-    if name == "":
-        print("Ошибка: название не может быть пустым!")
+def add_hall(h):
+    n = input("Название: ").strip()
+    if not n:
+        print("Пусто")
         return
-    rows = int(input("Введите количество рядов: "))
-    seats = int(input("Введите количество мест в каждом ряду: "))
-    if rows <= 0 or seats <= 0:
-        print("Ошибка: ряды и места должны быть больше 0!")
-        return
-    hall = {"name": name, "rows": rows, "seats": seats}
-    halls.append(hall)
-    print(f"Зал '{name}' добавлен!")
 
-def show_halls(halls):
-    if len(halls) == 0:
-        print("Залов пока нет")
+    try:
+        r = int(input("Ряды: "))
+        s = int(input("Места: "))
+        if r <= 0 or s <= 0:
+            print("Нужно > 0")
+            return
+    except ValueError:
+        print("Нужно число")
         return
-    print("Список залов:")
-    for i, hall in enumerate(halls, 1):
-        capacity = hall["rows"] * hall["seats"]
-        print(f"{i}. {hall['name']} - рядов: {hall['rows']}, мест в ряду: {hall['seats']}, вместимость: {capacity}")
 
-halls = []
-add_hall(halls)
-show_halls(halls)
+    i = max([x["id"] for x in h], default=0) + 1
+    h.append({"id": i, "name": n, "rows": r, "seats_per_row": s})
+    print(f"Ок (ID: {i})")
+
+
+def show_halls(h):
+    if not h:
+        print("Нет залов")
+        return
+    for x in h:
+        c = x["rows"] * x["seats_per_row"]
+        print(f"{x['id']} | {x['name']} | {x['rows']}x{x['seats_per_row']} ({c})")
